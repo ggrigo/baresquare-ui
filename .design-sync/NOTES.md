@@ -17,14 +17,20 @@
 - 10 components remain: Card, Heading, Text, Eyebrow, Chip, Button, Swatch, TokenSwatch,
   ThemeToggle, AccentSwitcher (+ ThemeProvider/useTheme).
 
-## Status
+## Status (2026-06-19)
 - ✅ Builds clean (`npm run build`: ESM + DTS success).
-- ⏳ **Not yet uploaded to Claude Design** — no `projectId` pinned. On first sync,
-  `create_project` (NOT reuse) so it gets `type PROJECT_TYPE_DESIGN_SYSTEM`; then pin
-  the returned id here.
-- ⏳ **Geist + Geist Mono woff2 not bundled** — system fallback until added to `fonts/`
-  + `@font-face` in `styles.css`.
-- ⏳ Not yet pushed to GitHub / published to npm.
+- ✅ **Geist + Geist Mono woff2 bundled** in `fonts/` (+ `@font-face` in `styles.css`);
+  Newsreader + Geist + Geist Mono all render. Visually verified via a `/tmp/bsq-specimen`
+  preview (light + dark + 5 accents).
+- ✅ **Pushed to GitHub** (public): https://github.com/ggrigo/baresquare-ui (main).
+- ✅ **npm-publish-ready**: `publishConfig.access=public`, `prepublishOnly` builds dist,
+  repository/homepage set. **Owner step:** `npm login` then `npm publish` (npm was not
+  authed on this machine — `npm whoami` → ENEEDAUTH).
+- ⏳ **Not yet uploaded to Claude Design** — no `projectId` pinned. Repo is fully
+  design-sync-ready (clean `config.json`, no stale projectId). **Run `/design-sync` from
+  this dir on a surface that has the skill** (the one that synced editorial-kit). First
+  sync does `create_project` (NOT reuse) → pin the returned id in `config.json`. Needs
+  `.ds-sync` deps + `npx playwright install chromium` first (both excluded from the repo).
 
 ## Re-sync risks (what can silently go stale)
 - `conventions.md` enumerates token + component names — re-validate if anything is renamed.
