@@ -1,0 +1,9 @@
+{
+  "pkg": "@ggrigo/baresquare-ui",
+  "globalName": "BaresquareUI",
+  "shape": "package",
+  "buildCmd": "npm run build",
+  "cssEntry": "styles.css",
+  "provider": { "component": "ThemeProvider" },
+  "readmeHeader": ".design-sync/conventions.md"
+}

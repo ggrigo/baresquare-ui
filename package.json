@@ -1,0 +1,45 @@
+{
+  "name": "@ggrigo/baresquare-ui",
+  "version": "0.1.0",
+  "description": "Baresquare UI — the Baresquare brand design system as a React component kit. Gallery-like, hand-mixed muted earth tones (purple / sage / gold / coral / slate), light & dark, five swappable brand accents.",
+  "license": "MIT",
+  "author": "Georgios Grigoriadis",
+  "repository": { "type": "git", "url": "git+https://github.com/ggrigo/baresquare-ui.git" },
+  "homepage": "https://github.com/ggrigo/baresquare-ui#readme",
+  "publishConfig": { "access": "public" },
+  "type": "module",
+  "module": "./dist/index.mjs",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs"
+    },
+    "./styles.css": "./styles.css"
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "fonts"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  }
+}

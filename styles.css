@@ -1,0 +1,206 @@
+/* ============================================================================
+   @ggrigo/baresquare-ui — styles.css
+   The single stylesheet for the Baresquare UI kit: shipped fonts, design tokens,
+   and every component class. Rendered designs receive only this file's @import
+   closure (plus the JS bundle), so everything the components need lives here.
+
+   Brand: Baresquare — gallery-like sophistication, hand-mixed muted earth tones.
+   NEVER use Tailwind palette colours. Source of truth for raw ramps:
+   /Projects/baresquare/design-tokens/tokens.css.
+
+   Token model:
+   - Themed surface/text tokens (--bsq-canvas, --bsq-ink, …) flip with light/dark.
+   - Accent tokens (--bsq-accent / --bsq-accent-ink) depend on BOTH theme AND the
+     active brand accent; ThemeProvider overrides them inline for non-purple accents.
+   ========================================================================== */
+
+/* ---- shipped fonts ----
+   All three brand faces ship in-repo. Newsreader + Geist + Geist Mono are variable
+   woff2 (one file each, weight-range @font-face). */
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400 600; font-display: swap; src: url("./fonts/newsreader.woff2") format("woff2"); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400 600; font-display: swap; src: url("./fonts/newsreader-italic.woff2") format("woff2"); }
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url("./fonts/geist-sans.woff2") format("woff2"); }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; src: url("./fonts/geist-mono.woff2") format("woff2"); }
+
+/* ---- tokens: light (default) ---- */
+:root {
+  /* themed surfaces */
+  --bsq-canvas: #f0efee;   /* page background (slate-100) */
+  --bsq-paper:  #f6f5f4;   /* subtle raised surface */
+  --bsq-card:   #ffffff;   /* card / panel */
+  --bsq-frame:  #2c2a28;   /* dark inverse panel body */
+  --bsq-line:   #e4e3e1;   /* hairline borders (slate-200) */
+
+  /* themed text */
+  --bsq-ink:    #3d3b38;   /* primary text (slate-800) */
+  --bsq-muted:  #85827c;   /* secondary text (slate-500) */
+  --bsq-cream:  #f0efee;   /* text on the dark frame */
+
+  /* accent (purple, light) — theme + accent-family dependent */
+  --bsq-accent: #6c588d;       /* fill (purple-600) */
+  --bsq-accent-ink: #574873;   /* readable ink (purple-700) */
+
+  /* dual-value display vars: literal light/dark of the active accent (theme-
+     independent — swatch cards show both at once). Default = purple. */
+  --bsq-acc-fill-l: #6c588d;
+  --bsq-acc-fill-d: #8a7aab;
+  --bsq-acc-ink-l: #574873;
+  --bsq-acc-ink-d: #b5a8c8;
+
+  /* type */
+  --bsq-font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --bsq-font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --bsq-font-mono: 'Geist Mono', 'SF Mono', ui-monospace, Consolas, monospace;
+
+  /* radii */
+  --bsq-radius-sm: 8px;
+  --bsq-radius: 12px;
+  --bsq-radius-lg: 18px;
+  --bsq-pill: 999px;
+}
+
+/* ---- tokens: dark ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bsq-canvas: #1a1917;
+    --bsq-paper:  #211f1e;
+    --bsq-card:   #292725;
+    --bsq-frame:  #121110;
+    --bsq-line:   #353230;
+    --bsq-ink:    #f0efee;
+    --bsq-muted:  #a8a5a0;
+    --bsq-cream:  #d1cfcc;
+    --bsq-accent: #8a7aab;
+    --bsq-accent-ink: #b5a8c8;
+  }
+}
+
+/* ---- explicit theme pins (ThemeProvider sets data-bsq-theme on its wrapper) ---- */
+[data-bsq-theme="light"] {
+  --bsq-canvas: #f0efee; --bsq-paper: #f6f5f4; --bsq-card: #ffffff; --bsq-frame: #2c2a28;
+  --bsq-line: #e4e3e1; --bsq-ink: #3d3b38; --bsq-muted: #85827c; --bsq-cream: #f0efee;
+  --bsq-accent: #6c588d; --bsq-accent-ink: #574873;
+}
+[data-bsq-theme="dark"] {
+  --bsq-canvas: #1a1917; --bsq-paper: #211f1e; --bsq-card: #292725; --bsq-frame: #121110;
+  --bsq-line: #353230; --bsq-ink: #f0efee; --bsq-muted: #a8a5a0; --bsq-cream: #d1cfcc;
+  --bsq-accent: #8a7aab; --bsq-accent-ink: #b5a8c8;
+}
+
+/* ============================ scope / provider ============================ */
+.bsq-root { color: var(--bsq-ink); font-family: var(--bsq-font-sans); -webkit-font-smoothing: antialiased; }
+.bsq-root--surface {
+  background: var(--bsq-canvas);
+  min-height: 100vh;
+  padding: clamp(1.2rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 6rem;
+  transition: background .25s, color .25s;
+}
+
+/* shared focus ring */
+.bsq-btn:focus-visible, .bsq-swatch:focus-visible, .bsq-kc-btn:focus-visible {
+  outline: 2px solid var(--bsq-accent); outline-offset: 2px;
+}
+
+/* ============================ Button (pill) ============================ */
+.bsq-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: var(--bsq-font-sans); font-weight: 600; line-height: 1;
+  border: 1px solid transparent; border-radius: var(--bsq-pill);
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s, opacity .15s;
+}
+.bsq-btn--md { padding: 0.55rem 1.2rem; font-size: 13px; }
+.bsq-btn--sm { padding: 0.4rem 0.85rem; font-size: 12px; }
+.bsq-btn--lg { padding: 0.7rem 1.5rem; font-size: 15px; }
+.bsq-btn--primary { background: var(--bsq-accent-ink); color: var(--bsq-paper); }
+.bsq-btn--primary:hover { opacity: .9; }
+.bsq-btn--secondary { background: transparent; border-color: var(--bsq-line); color: var(--bsq-ink); }
+.bsq-btn--secondary:hover { border-color: var(--bsq-accent-ink); color: var(--bsq-accent-ink); }
+.bsq-btn--accent { background: var(--bsq-accent); color: #fff; }
+.bsq-btn--accent:hover { opacity: .9; }
+.bsq-btn:disabled, .bsq-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+
+/* ============================ Card ============================ */
+.bsq-card {
+  background: var(--bsq-card); color: var(--bsq-ink);
+  border: 1px solid var(--bsq-line); border-radius: var(--bsq-radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+}
+.bsq-card--lined {
+  background: var(--bsq-paper); border-radius: var(--bsq-radius); padding: 1.05rem 1.15rem;
+  background-image: linear-gradient(var(--bsq-line) 1px, transparent 1px);
+  background-size: 100% 1.6rem; background-position: 0 1.7rem;
+}
+.bsq-card--frame {
+  background: var(--bsq-frame); color: var(--bsq-cream);
+  border: 1px solid var(--bsq-frame); border-radius: var(--bsq-radius-lg);
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+}
+/* the frame is a dark surface — its editorial text flips to cream */
+.bsq-card--frame .bsq-heading,
+.bsq-card--frame .bsq-text { color: var(--bsq-cream); }
+
+/* ============================ Heading ============================ */
+.bsq-heading { font-family: var(--bsq-font-display); font-weight: 500; color: var(--bsq-ink); margin: 0; line-height: 1.08; letter-spacing: -0.01em; }
+.bsq-heading--display { font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 0.96; }
+.bsq-heading--lg { font-size: clamp(2rem, 5vw, 3rem); }
+.bsq-heading--md { font-size: 1.4rem; }
+.bsq-heading--sm { font-size: 1.18rem; }
+.bsq-heading--italic { font-style: italic; }
+
+/* ============================ Text ============================ */
+.bsq-text { font-family: var(--bsq-font-sans); color: var(--bsq-ink); line-height: 1.6; margin: 0; }
+.bsq-text--serif { font-family: var(--bsq-font-display); line-height: 1.4; }
+.bsq-text--mono { font-family: var(--bsq-font-mono); line-height: 1.7; }
+.bsq-text--muted { color: var(--bsq-muted); }
+.bsq-text--italic { font-style: italic; }
+.bsq-text--sm { font-size: 0.82rem; }
+.bsq-text--md { font-size: 1rem; }
+.bsq-text--lg { font-size: 1.2rem; }
+
+/* ============================ Eyebrow ============================ */
+.bsq-eyebrow {
+  display: block; font-family: var(--bsq-font-mono); font-weight: 600;
+  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--bsq-accent-ink); margin: 0;
+}
+.bsq-eyebrow--muted { color: var(--bsq-muted); }
+.bsq-eyebrow--ink { color: var(--bsq-ink); opacity: .6; }
+
+/* ============================ Chip ============================ */
+.bsq-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--bsq-font-mono); font-size: 10.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--bsq-ink);
+  border: 1px solid currentColor; border-radius: 6px; padding: 5px 10px;
+}
+.bsq-chip--muted { color: var(--bsq-muted); }
+.bsq-chip--accent { color: var(--bsq-accent-ink); }
+
+/* ============================ Swatch / AccentSwitcher ============================ */
+.bsq-swatch {
+  width: 30px; height: 30px; border-radius: 7px; cursor: pointer; padding: 0;
+  border: 1.5px solid var(--bsq-line); outline: none; outline-offset: 2px;
+  transition: outline .12s;
+}
+.bsq-swatch--active { outline: 2px solid var(--bsq-ink); }
+.bsq-accent-switcher { display: inline-flex; gap: 8px; background: var(--bsq-card); border: 1px solid var(--bsq-line); border-radius: var(--bsq-radius); padding: 7px; }
+
+/* ============================ ThemeToggle (segmented pill) ============================ */
+.bsq-theme-toggle { display: inline-flex; gap: 2px; background: var(--bsq-card); border: 1px solid var(--bsq-line); border-radius: var(--bsq-pill); padding: 3px; }
+.bsq-kc-btn {
+  border: none; background: transparent; border-radius: var(--bsq-pill);
+  padding: 0.35rem 0.85rem; cursor: pointer;
+  font-family: var(--bsq-font-sans); font-weight: 600; font-size: 11px;
+  letter-spacing: 0.04em; color: var(--bsq-muted);
+  transition: background .12s, color .12s;
+}
+.bsq-kc-btn--pressed { background: var(--bsq-accent-ink); color: var(--bsq-paper); }
+
+/* ============================ TokenSwatch ============================ */
+.bsq-token { position: relative; border-radius: var(--bsq-radius); overflow: hidden; border: 1px solid var(--bsq-line); }
+.bsq-token__block { height: 60px; }
+.bsq-token__chip { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(255,255,255,.25); }
+.bsq-token__label { padding: 8px 10px; background: var(--bsq-card); }
+.bsq-token__name { font-family: var(--bsq-font-mono); font-weight: 600; font-size: 12px; color: var(--bsq-ink); }
+.bsq-token__hex { font-family: var(--bsq-font-mono); font-size: 10.5px; color: var(--bsq-muted); }
